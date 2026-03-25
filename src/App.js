@@ -1,23 +1,24 @@
-import logo from './logo.svg';
 import './App.css';
+import { useDispatch, useSelector } from 'react-redux';
+import { increment, decrement, incrementByAmount } from './reducer/counterSlice';
+import Parent from './component/parent';
+import HooksInFunctional from './component/hooksInFunctional';
 
 function App() {
+  const count = useSelector((state) => state.counter.value); // Replace with actual state from Redux
+  const dispatch = useDispatch(); // Replace with actual dispatch function from Redux
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    
+      <div className='counter'>
+       <h2>Redux Counter</h2>
+       <p>Count: {count}</p>
+      <button onClick={() => dispatch(increment())}>Increment</button>
+      <button onClick={() => dispatch(decrement())}>Decrement</button>
+      <button onClick={() => dispatch(incrementByAmount(5))}>Add 5</button>
+      {/* <Parent /> Render the Parent component to demonstrate prop drilling  */}
+      <div style={{ marginTop: '20px', border: '2px solid blue', padding: '10px' }}>
+      {/* <HooksInFunctional /> Render the hooks demo component  */}
+      </div>
     </div>
   );
 }
